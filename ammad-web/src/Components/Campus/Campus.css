@@ -1,0 +1,49 @@
+.campus {
+    margin: 80px auto;
+    width: 100%;
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 10px; /* Move photos up */
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+}
+
+.gallery img {
+    width: 22%;
+    min-width: 180px; /* Prevents images from getting too small */
+    max-width: 250px; /* Limits max size for large screens */
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(33, 46, 160, 0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+    object-fit: cover;
+    background: #fff;
+    padding: 8px;
+}
+
+.gallery img:hover {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 8px 32px rgba(33, 46, 160, 0.18);
+    z-index: 1;
+}
+
+.campus .btn {
+    margin-top: 40px; /* Adds space below gallery */
+}
+
+/* -----------media query for mobile devices------------------ */
+
+@media (max-width: 850px) {
+    .gallery {
+        gap: 20px;
+    }
+    .gallery img {
+        width: 45%;
+        min-width: 140px; /* Adjusts min size for smaller screens */
+        max-width: none; /* Removes max size limit */
+    }
+}

@@ -1,0 +1,121 @@
+.contact {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #212ea0 0%, #8b8669 100%);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(33, 46, 160, 0.18);
+  color: #fff;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.contact-col {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(33, 46, 160, 0.10);
+}
+
+.contact-col h3 {
+  font-size: 28px;
+  margin-bottom: 18px;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.contact-col p {
+  font-size: 16px;
+  margin-bottom: 22px;
+  color: #e0e0e0;
+}
+
+.contact-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-col ul li {
+  font-size: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-icon {
+  font-size: 20px;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  background: #fff;
+  color: #212ea0;
+  box-shadow: 0 1px 6px rgba(33, 46, 160, 0.08);
+  resize: none;
+}
+
+.contact-form button {
+  padding: 12px 0;
+  border-radius: 8px;
+  border: none;
+  background: #212ea0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background: #8b8669;
+}
+
+@media (max-width: 700px) {
+  .contact {
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 5px;
+  }
+  .contact-col {
+    padding: 18px 10px;
+  }
+}
+.contact-col span {
+  display: block;
+  margin: 20px 0;
+}
+
+
+/* -----------media query for mobile devices------------------ */
+
+@media (max-width: 600px) {
+  .contact-col h3 {
+    font-size: 24px;
+  }
+  .contact-col p,
+  .contact-col ul li {
+    font-size: 14px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 14px;
+  }
+  .contact-form button {
+    font-size: 16px;
+  }
+}

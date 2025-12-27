@@ -1,0 +1,180 @@
+import React, { useState, useEffect } from 'react';
+import { Instagram, Twitter } from 'lucide-react';
+
+// Use a CSS-in-JS approach or inline styles as a fallback for the separate CSS file issue
+// Since the environment doesn't support separate CSS files, we'll revert to
+// the single-file approach using a <style> tag.
+
+const App = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    // Check local storage for dark mode preference
+    const savedMode = localStorage.getItem('isDarkMode');
+    if (savedMode) {
+      const mode = JSON.parse(savedMode);
+      setIsDarkMode(mode);
+    }
+  }, []);
+
+  const toggleDarkMode = () => {
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    localStorage.setItem('isDarkMode', newMode);
+  };
+
+  const darkModeStyles = `
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      background-color: ${isDarkMode ? '#18181b' : '#f3f4f6'};
+      color: ${isDarkMode ? '#ffffff' : '#18181b'};
+    }
+
+    .contact-page-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      max-width: 90rem;
+      width: 100%;
+      margin: auto;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      border-radius: 1rem;
+      overflow: hidden;
+      padding: 1.5rem;
+      background-color: ${isDarkMode ? '#27272a' : '#ffffff'};
+      transition: background-color 0.3s;
+    }
+    
+    .contact-form-box {
+      border: 2px solid ${isDarkMode ? '#3f3f46' : '#d1d5db'};
+    }
+
+    .contact-image-container {
+      padding: 1rem;
+    }
+    
+    .contact-image {
+      border: 4px solid ${isDarkMode ? '#3f3f46' : '#d1d5db'};
+    }
+
+    .contact-title {
+      color: ${isDarkMode ? '#ffffff' : '#18181b'};
+    }
+
+    .form-input {
+      border-bottom: 1px solid ${isDarkMode ? '#52525b' : '#9ca3af'};
+      color: ${isDarkMode ? '#ffffff' : '#18181b'};
+    }
+
+    .form-input::placeholder {
+      color: ${isDarkMode ? '#a1a1aa' : '#9ca3af'};
+    }
+
+    .form-input:focus {
+      border-bottom-color: ${isDarkMode ? '#a1a1aa' : '#6b7280'};
+    }
+
+    .submit-button {
+      background-color: ${isDarkMode ? '#ffffff' : '#18181b'};
+      color: ${isDarkMode ? '#18181b' : '#ffffff'};
+    }
+
+    .contact-label {
+      color: ${isDarkMode ? '#a1a1aa' : '#6b7280'};
+    }
+
+    .contact-email,
+    .social-icon {
+      color: ${isDarkMode ? '#ffffff' : '#18181b'};
+    }
+
+    .social-icon-link svg path {
+      fill: ${isDarkMode ? '#ffffff' : '#18181b'};
+    }
+
+    .theme-toggle-button {
+      background-color: ${isDarkMode ? '#3f3f46' : '#e5e7eb'};
+      color: ${isDarkMode ? '#d4d4d8' : '#1f2937'};
+    }
+    
+    @media (min-width: 768px) {
+      .contact-card {
+        flex-direction: row;
+        padding: 0;
+      }
+      .contact-image-container {
+        width: 50%;
+      }
+      .contact-form-container {
+        width: 50%;
+        padding: 1.5rem;
+      }
+    }
+  `;
+
+  return (
+    <>
+      <style>{darkModeStyles}</style>
+      <div className="contact-page-container">
+        <button onClick={toggleDarkMode} className="theme-toggle-button">
+          {isDarkMode ? '☀️' : '🌙'}
+        </button>
+
+        <div className="contact-card">
+          <div className="contact-image-container">
+            <img
+              src="https://placehold.co/800x1000/F2E9E6/1C1C1C?text=Your+Image+Here"
+              alt="Fashion models"
+              className="contact-image"
+            />
+          </div>
+
+          <div className="contact-form-container">
+            <div className="contact-form-box">
+              <h1 className="contact-title">Contact Us</h1>
+              <div className="form-fields">
+                <div className="form-group">
+                  <input type="text" id="fullName" placeholder="Full Name" className="form-input" />
+                </div>
+                <div className="form-group">
+                  <input type="email" id="email" placeholder="E-mail" className="form-input" />
+                </div>
+                <div className="form-group">
+                  <textarea id="message" placeholder="Message" rows="3" className="form-input form-textarea"></textarea>
+                </div>
+              </div>
+
+              <button type="submit" className="submit-button">
+                Contact Us
+              </button>
+              <div className="contact-info-footer">
+                <div>
+                  <p className="contact-label">Contact</p>
+                  <p className="contact-email">hi@fashion.com</p>
+                </div>
+                <div className="social-icons">
+                  <a href="#" className="social-icon-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-3 7h-1.924c-.615 0-1.076.252-1.076.99v1.23h2.947l-.462 2.85h-2.485v7.625h-3.329v-7.625h-2.195v-2.85h2.201v-1.63c0-2.106 1.151-3.321 3.234-3.321h2.245v2.991z"/></svg>
+                  </a>
+                  <Instagram className="social-icon" />
+                  <Twitter className="social-icon" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default App;

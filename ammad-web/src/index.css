@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=TASA+Explorer:wght@400..800&display=swap');
+
+
+*{
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+  font-family: "TASA Explorer", sans-serif;
+}
+body{
+ background: #f4eaea;
+}
+a{
+  text-decoration: none;
+  color: inherit;
+ line-height: 1;
+ cursor: pointer;
+}
+.container{
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+.btn{
+    background: #fff;
+    color: #212121;
+    padding: 6px 20px;
+    border-radius: 20px;
+    transition: background 0.3s ease;
+    font-size: 16px;
+    cursor: pointer;
+    border: 0;
+    outline: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn img{
+   width: 20px;
+   margin-left: 10px;
+}
+.btn.dark-btn{
+    background: #212EA0;
+    color: #fff;
+}
+.btn:hover {
+    background: #212EA0;
+    color: #fff;
+}
+
+.btn.dark-btn:hover {
+    background: #fff;
+    color: #212EA0;
+    border: 1px solid #212EA0;
+}.campus .btn {
+    margin-top: 60px; /* Increase space below gallery */
+    display: inline-flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 500;
+}
